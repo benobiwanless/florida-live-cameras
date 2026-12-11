@@ -1,5 +1,117 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Florida — Three Camera Test</title><style>html,body{margin:0;width:100%;height:100%;background:black;overflow:hidden}iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1280px,75vw,133.3333vh);height:auto;aspect-ratio:16/9;border:0;visibility:hidden}iframe.active{visibility:visible}body{cursor:none}body.small iframe{width:min(960px,60vw,106.6667vh)}body.large iframe{width:min(100vw,177.7778vh)}</style></head><body><script>
-const cameras=[{"name": "Orlando \u2014 Lake Eola", "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=92a7c04e1f7e3e95130e5ce3ef32dbd4", "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=92a7c04e1f7e3e95130e5ce3ef32dbd4", "provider": "WetMet"}, {"name": "Daytona Beach \u2014 Hard Rock Hotel", "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=48b10779dae033cf68ec089d4c73112c", "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=48b10779dae033cf68ec089d4c73112c", "provider": "WetMet"}, {"name": "Orlando \u2014 Looking West", "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=766e338647040660ead78cb474662115", "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=766e338647040660ead78cb474662115", "provider": "WetMet / FOX 35"}];
-const frames=cameras.map((c,i)=>{const f=document.createElement('iframe');f.title=c.name;f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.src=c.url;f.referrerPolicy='strict-origin-when-cross-origin';document.body.append(f);return f});
-let current=0,paused=false,timer;function show(i){current=(i+frames.length)%frames.length;frames.forEach((f,j)=>f.classList.toggle('active',j===current));document.title=cameras[current].name+' — Florida Camera Test';}function start(){clearInterval(timer);if(!paused)timer=setInterval(()=>show(current+1),30000)}show(0);start();window.addEventListener('keydown',e=>{if(e.key==='1'){document.body.classList.remove('small','large')}if(e.key==='2'){document.body.classList.remove('large');document.body.classList.add('small')}if(e.key==='3'){document.body.classList.remove('small');document.body.classList.add('large')}if(e.code==='Space'){e.preventDefault();paused=!paused;start()}if(e.key==='ArrowRight'){show(current+1);start()}if(e.key==='ArrowLeft'){show(current-1);start()}});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Florida — Three Camera 1280x720 Test</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      cursor: none;
+    }
+
+    .stage {
+      width: min(1280px, 100vw, calc(100vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      height: auto;
+      position: relative;
+      background: #000;
+      overflow: hidden;
+    }
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      visibility: hidden;
+      background: #000;
+    }
+
+    iframe.active {
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage"></div>
+
+  <script>
+    const cameras = [
+      {
+        name: 'Orlando — Lake Eola',
+        url: 'https://api.wetmet.net/widgets/stream/frame.php?uid=92a7c04e1f7e3e95130e5ce3ef32dbd4',
+        provider: 'WetMet'
+      },
+      {
+        name: 'Daytona Beach — Hard Rock Hotel',
+        url: 'https://api.wetmet.net/widgets/stream/frame.php?uid=48b10779dae033cf68ec089d4c73112c',
+        provider: 'WetMet'
+      },
+      {
+        name: 'Orlando — Looking West',
+        url: 'https://api.wetmet.net/widgets/stream/frame.php?uid=766e338647040660ead78cb474662115',
+        provider: 'WetMet / FOX 35'
+      }
+    ];
+
+    const stage = document.getElementById('stage');
+    const frames = cameras.map(camera => {
+      const frame = document.createElement('iframe');
+      frame.title = camera.name;
+      frame.allow = 'autoplay; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.src = camera.url;
+      stage.appendChild(frame);
+      return frame;
+    });
+
+    let current = 0;
+    let paused = false;
+    let timer;
+
+    function show(index) {
+      current = (index + frames.length) % frames.length;
+      frames.forEach((frame, i) => frame.classList.toggle('active', i === current));
+      document.title = cameras[current].name + ' — Florida Camera 1280x720 Test';
+    }
+
+    function startRotation() {
+      clearInterval(timer);
+      if (!paused) {
+        timer = setInterval(() => show(current + 1), 30000);
+      }
+    }
+
+    show(0);
+    startRotation();
+
+    window.addEventListener('keydown', event => {
+      if (event.code === 'Space') {
+        event.preventDefault();
+        paused = !paused;
+        startRotation();
+      }
+      if (event.key === 'ArrowRight') {
+        show(current + 1);
+        startRotation();
+      }
+      if (event.key === 'ArrowLeft') {
+        show(current - 1);
+        startRotation();
+      }
+    });
+  </script>
+</body>
+</html>
