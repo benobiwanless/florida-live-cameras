@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Florida — Three Camera 1280x720 Test</title>
+  <title>Florida — Eight Camera 1280x720 Test</title>
   <style>
     html, body {
       margin: 0;
@@ -49,22 +49,55 @@
 
   <script>
     const cameras = [
-      {
-        name: 'Orlando — Lake Eola',
-        url: 'https://api.wetmet.net/widgets/stream/frame.php?uid=92a7c04e1f7e3e95130e5ce3ef32dbd4',
-        provider: 'WetMet'
-      },
-      {
-        name: 'Daytona Beach — Hard Rock Hotel',
-        url: 'https://api.wetmet.net/widgets/stream/frame.php?uid=48b10779dae033cf68ec089d4c73112c',
-        provider: 'WetMet'
-      },
-      {
-        name: 'Orlando — Looking West',
-        url: 'https://api.wetmet.net/widgets/stream/frame.php?uid=766e338647040660ead78cb474662115',
-        provider: 'WetMet / FOX 35'
-      }
-    ];
+  {
+    "name": "Orlando \u2014 Lake Eola",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=92a7c04e1f7e3e95130e5ce3ef32dbd4",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=92a7c04e1f7e3e95130e5ce3ef32dbd4",
+    "provider": "WetMet"
+  },
+  {
+    "name": "Daytona Beach \u2014 Hard Rock Hotel",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=48b10779dae033cf68ec089d4c73112c",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=48b10779dae033cf68ec089d4c73112c",
+    "provider": "WetMet"
+  },
+  {
+    "name": "Orlando \u2014 Looking West",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=766e338647040660ead78cb474662115",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=766e338647040660ead78cb474662115",
+    "provider": "WetMet / FOX 35"
+  },
+  {
+    "name": "Port Canaveral",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=ed5391172e3c3d2c7031a70cdbe1bcd4",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=ed5391172e3c3d2c7031a70cdbe1bcd4",
+    "provider": "WetMet / FOX 35"
+  },
+  {
+    "name": "Orlando \u2014 International Drive",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=006b7cfa93d2c692edb7cb56c316b454",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=006b7cfa93d2c692edb7cb56c316b454",
+    "provider": "WetMet / FOX 35"
+  },
+  {
+    "name": "Titusville \u2014 Kennedy Space Center view",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=f172d3f21d3813ec4f13d099cee10b81",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=f172d3f21d3813ec4f13d099cee10b81",
+    "provider": "WetMet / FOX 35"
+  },
+  {
+    "name": "Melbourne \u2014 Pineda Causeway",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=218dd2e1bf0f2594d0f849a63fea4f88",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=218dd2e1bf0f2594d0f849a63fea4f88",
+    "provider": "WetMet / FOX 35"
+  },
+  {
+    "name": "Tampa \u2014 FOX 13 SkyTower",
+    "url": "https://api.wetmet.net/widgets/stream/frame.php?uid=a17edf73e40edcdc279d3ec90fd52b62",
+    "source": "https://api.wetmet.net/widgets/stream/frame.php?uid=a17edf73e40edcdc279d3ec90fd52b62",
+    "provider": "WetMet / FOX 35"
+  }
+];
 
     const stage = document.getElementById('stage');
     const frames = cameras.map(camera => {
